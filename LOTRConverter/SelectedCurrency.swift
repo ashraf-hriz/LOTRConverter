@@ -27,11 +27,17 @@ struct SelectedCurrency: View {
                 
                 
                 // currency icons
+                LazyVGrid(columns: [GridItem(),GridItem(),GridItem()]) {
+                    ForEach(0..<5, id: \.self){ _ in
+                        CurrencyIcon(
+                            currencyImage: .copperpenny,
+                            currencyName: "Copper Penny"
+                        )
+                    }
+                }
                 
-                CurrencyIcon(
-                    currencyImage: .copperpenny,
-                    currencyName: "Copper Penny"
-                )
+                
+                
                 
                 
                 // text
@@ -40,11 +46,17 @@ struct SelectedCurrency: View {
                 
                 // currency icons
                 
-                CurrencyIcon(
-                    currencyImage: .copperpenny,
-                    currencyName: "Copper Penny"
-                )
+                LazyVGrid(columns: [GridItem(),GridItem(),GridItem()]) {
+                    ForEach(0..<5, id: \.self){ _ in
+                        CurrencyIcon(
+                            currencyImage: .copperpenny,
+                            currencyName: "Copper Penny"
+                        )
+                    }
+                }
                 
+                
+            
                 //Done button
                 Button("Done"){
                     dismiss()
