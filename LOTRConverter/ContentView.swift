@@ -9,8 +9,11 @@ import SwiftUI
 
 struct ContentView: View {
     @State var showExchangeInfo = false
-    @State var silverAmount = ""
-    @State var goldAmount = ""
+    @State var showSelectCurrency = false
+    @State var leftAmount = ""
+    @State var rightAmount = ""
+    @State var leftCurrency: Currency = .silverPeice
+    @State var rightCurrency: Currency = .goldPeice
     
     var body: some View {
         //full screen view
@@ -37,17 +40,21 @@ struct ContentView: View {
                     // left conversion section
                     VStack{
                         HStack{
-                            Image(.silverpenny)
+                            Image(leftCurrency.image)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(height: 33)
-                            Text("Silver Piece")
+                            Text(leftCurrency.name)
                                 .font(.headline)
                                 .foregroundStyle(.white)
                         }
                         .padding(.bottom,-5)
+                        .onTapGesture {
+                            showSelectCurrency.toggle()
+                        }
+                        
                         // Text feild
-                        TextField("Amount", text: $silverAmount)
+                        TextField("Amount", text: $leftAmount)
                             .textFieldStyle(.roundedBorder)
                         
                         
@@ -63,19 +70,22 @@ struct ContentView: View {
                     VStack{
                         
                         HStack{
-                            Text("Gold Piece")
+                            Text(rightCurrency.name)
                                 .font(.headline)
                                 .foregroundStyle(.white)
                             
-                            Image(.goldpenny)
+                            Image(rightCurrency.image)
                                 .resizable()
                                 .scaledToFit()
                                 .frame(height: 33)
                             
                         }
                         .padding(.bottom,-5)
+                        .onTapGesture {
+                            showSelectCurrency.toggle()
+                        }
                         // Text feid
-                        TextField("Amount", text: $goldAmount)
+                        TextField("Amount", text: $rightAmount)
                             .textFieldStyle(.roundedBorder)
                             .multilineTextAlignment(.trailing)
                         
@@ -112,6 +122,12 @@ struct ContentView: View {
                 
                 
             }
+        }
+        .sheet(isPresented: $showSelectCurrency) {
+            SelectedCurrency(
+                topCurrency: leftCurrency,
+                bottomCurrency: rightCurrency
+            )
         }
         
     }

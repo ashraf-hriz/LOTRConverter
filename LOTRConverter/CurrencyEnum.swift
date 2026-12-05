@@ -7,7 +7,12 @@
 
 import SwiftUI
 
-enum Currency: Double{
+
+// CaseIterable allows us to access all enum cases as a collection and iterate over them.
+
+// Identifiable allows each enum case to have a unique identity by providing an id property.
+
+enum Currency: Double, CaseIterable, Identifiable {
     // the value after = is called raw value
     case copperPenny = 6400
     case silverPenny = 64
@@ -16,6 +21,10 @@ enum Currency: Double{
     case goldPeice = 1
     
     // Computed Properties
+    
+    // identity for each case computed property
+    //var id: Double { rawValue }
+    var id: Currency { self }
     
     // currency image computed property
     var image : ImageResource {

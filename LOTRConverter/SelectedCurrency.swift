@@ -9,6 +9,8 @@ import SwiftUI
 
 struct SelectedCurrency: View {
     @Environment(\.dismiss) private var dismiss
+    @State var topCurrency: Currency
+    @State var bottomCurrency: Currency
     
     var body: some View {
         ZStack{
@@ -24,39 +26,20 @@ struct SelectedCurrency: View {
                 
                 Text ("Select the curreny you are starting with:")
                     .fontWeight(.bold)
-                
-                
+   
                 // currency icons
-                LazyVGrid(columns: [GridItem(),GridItem(),GridItem()]) {
-                    ForEach(0..<5, id: \.self){ _ in
-                        CurrencyIcon(
-                            currencyImage: .copperpenny,
-                            currencyName: "Copper Penny"
-                        )
-                    }
-                }
                 
-                
-                
-                
-                
+                IconGrid(currency: topCurrency)
+    
                 // text
                 Text ("Select the curreny you would like to convert to:")
                     .fontWeight(.bold)
+                    .padding(.top)
                 
                 // currency icons
                 
-                LazyVGrid(columns: [GridItem(),GridItem(),GridItem()]) {
-                    ForEach(0..<5, id: \.self){ _ in
-                        CurrencyIcon(
-                            currencyImage: .copperpenny,
-                            currencyName: "Copper Penny"
-                        )
-                    }
-                }
-                
-                
-            
+                IconGrid(currency: bottomCurrency)
+   
                 //Done button
                 Button("Done"){
                     dismiss()
@@ -71,10 +54,11 @@ struct SelectedCurrency: View {
             }
             .padding()
             .multilineTextAlignment(.center)
+            .foregroundStyle(.black)
         }
     }
 }
 
 #Preview {
-    SelectedCurrency()
+    SelectedCurrency(topCurrency: .silverPeice, bottomCurrency: .goldPeice)
 }
