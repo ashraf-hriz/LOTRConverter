@@ -125,8 +125,8 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showSelectCurrency) {
             SelectedCurrency(
-                topCurrency: leftCurrency,
-                bottomCurrency: rightCurrency
+                topCurrency: $leftCurrency,
+                bottomCurrency: $rightCurrency
             )
         }
         
