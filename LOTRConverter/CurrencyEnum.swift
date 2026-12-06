@@ -61,17 +61,21 @@ enum Currency: Double, CaseIterable, Identifiable {
     }
     
     // convert function
+    // "to" and "_" are argument labels used when calling a function.
+    // The underscore (_) indicates that no argument label is required.
+    // Parameter names are used to access the arguments inside the function body.
     
-    func convert(amountString: String, currency: Currency) -> String {
+    func convert(_ amountString: String,to currency: Currency) -> String {
         // Use guard to return an empty string if conversion to Double fails.
         guard let doubleAmount = Double(amountString) else{
             return ""
         }
         // leftCurrency.convert(100,rightCurrency) if left is silverPiece and want to convert amount 100 of silver pieces to GoldPenny
-        // goldpenny.convert(100,silverPiece)
-        let convertedAmount = (doubleAmount / currency.rawValue) * self.rawValue
+        // silverPiece.convert(100,to: goldPenny)
+        let convertedAmount = (doubleAmount / self.rawValue) * currency.rawValue
         
-        //format to two decimal 2.33333 => 2.33 
-        return String(format:"$.2f",convertedAmount)
+        //format to two decimal 2.33333 => 2.33
+        
+        return String(format:"%.2f",convertedAmount)
     }
 }
