@@ -60,5 +60,7 @@ struct SelectedCurrency: View {
 }
 
 #Preview {
-    SelectedCurrency(topCurrency: .constant(.silverPeice), bottomCurrency: .constant(.goldPeice))
+    @Previewable @State var topCurrency: Currency = .silverPiece
+    @Previewable @State var bottomCurrency: Currency = .goldPiece
+    SelectedCurrency(topCurrency: $topCurrency, bottomCurrency: $bottomCurrency)
 }

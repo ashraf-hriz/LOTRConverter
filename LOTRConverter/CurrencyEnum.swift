@@ -16,9 +16,10 @@ enum Currency: Double, CaseIterable, Identifiable {
     // the value after = is called raw value
     case copperPenny = 6400
     case silverPenny = 64
-    case silverPeice = 16
+    case silverPiece = 16
     case goldPenny = 4
-    case goldPeice = 1
+    case goldPiece = 1
+    
     
     // Computed Properties
     
@@ -34,11 +35,11 @@ enum Currency: Double, CaseIterable, Identifiable {
                 .copperpenny
         case .silverPenny:
                 .silverpenny
-        case .silverPeice:
+        case .silverPiece:
                 .silverpiece
         case .goldPenny:
                 .goldpenny
-        case .goldPeice:
+        case .goldPiece:
                 .goldpiece
         }
     }
@@ -50,12 +51,27 @@ enum Currency: Double, CaseIterable, Identifiable {
             "Copper Penny"
         case .silverPenny:
             "Silver Penny"
-        case .silverPeice:
+        case .silverPiece:
             "Silver Peice"
         case .goldPenny:
             "Gold Penny"
-        case .goldPeice:
+        case .goldPiece:
             "Gold Peice"
         }
+    }
+    
+    // convert function
+    
+    func convert(amountString: String, currency: Currency) -> String {
+        // Use guard to return an empty string if conversion to Double fails.
+        guard let doubleAmount = Double(amountString) else{
+            return ""
+        }
+        // leftCurrency.convert(100,rightCurrency) if left is silverPiece and want to convert amount 100 of silver pieces to GoldPenny
+        // goldpenny.convert(100,silverPiece)
+        let convertedAmount = (doubleAmount / currency.rawValue) * self.rawValue
+        
+        //format to two decimal 2.33333 => 2.33 
+        return String(format:"$.2f",convertedAmount)
     }
 }

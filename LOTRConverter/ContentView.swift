@@ -12,8 +12,8 @@ struct ContentView: View {
     @State var showSelectCurrency = false
     @State var leftAmount = ""
     @State var rightAmount = ""
-    @State var leftCurrency: Currency = .silverPeice
-    @State var rightCurrency: Currency = .goldPeice
+    @State var leftCurrency: Currency = .silverPiece
+    @State var rightCurrency: Currency = .goldPiece
     
     var body: some View {
         //full screen view
@@ -96,6 +96,12 @@ struct ContentView: View {
                 .padding(.horizontal,8)
                 .background(.black.opacity(0.5))
                 .clipShape(.capsule)
+                .sheet(isPresented: $showSelectCurrency) {
+                    SelectedCurrency(
+                        topCurrency: $leftCurrency,
+                        bottomCurrency: $rightCurrency
+                    )
+                }
                 
                 // end conversion section
                 
@@ -123,12 +129,7 @@ struct ContentView: View {
                 
             }
         }
-        .sheet(isPresented: $showSelectCurrency) {
-            SelectedCurrency(
-                topCurrency: $leftCurrency,
-                bottomCurrency: $rightCurrency
-            )
-        }
+        
         
     }
 }

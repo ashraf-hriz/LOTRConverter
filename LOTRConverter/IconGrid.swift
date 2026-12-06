@@ -41,6 +41,6 @@ struct IconGrid: View {
 }
 
 #Preview {
-    @Previewable @State var currency: Currency = .silverPeice
+    @Previewable @State var currency: Currency = .silverPiece
     IconGrid(currency: $currency)
 }
