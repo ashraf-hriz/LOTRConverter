@@ -76,6 +76,12 @@ enum Currency: Double, CaseIterable, Identifiable {
         
         //format to two decimal 2.33333 => 2.33
         
+        let intConvertedAmount = Int(convertedAmount)
+        
+        if Double(intConvertedAmount) == convertedAmount {
+            return String(intConvertedAmount)
+        }
+        
         return String(format:"%.2f",convertedAmount)
     }
 }
