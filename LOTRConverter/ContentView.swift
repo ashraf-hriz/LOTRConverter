@@ -9,6 +9,8 @@ import SwiftUI
 
 struct ContentView: View {
     @State var showExchangeInfo = false
+    @FocusState var leftTyping 
+    @FocusState var rightTyping
     
     
     var body: some View {
@@ -32,7 +34,10 @@ struct ContentView: View {
                     .foregroundStyle(.white)
                 
                 // Conversion section
-                CurrencyConversionSection()
+                CurrencyConversionSection(
+                    leftTyping: $leftTyping,
+                    rightTyping: $rightTyping
+                )
                 
                 Spacer()
                 //info sympol
@@ -56,6 +61,10 @@ struct ContentView: View {
                 
                 
             }
+        }
+        .onTapGesture {
+            leftTyping = false
+            rightTyping = false
         }
         
         

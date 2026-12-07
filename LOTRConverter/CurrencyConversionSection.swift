@@ -13,8 +13,8 @@ struct CurrencyConversionSection: View {
     @State var showSelectCurrency = false
     @State var leftAmount = ""
     @State var rightAmount = ""
-    @FocusState var leftTyping
-    @FocusState var rightTyping
+    @FocusState.Binding var leftTyping : Bool
+    @FocusState.Binding var rightTyping : Bool
     @State var leftCurrency: Currency = .silverPiece
     @State var rightCurrency: Currency = .goldPiece
     
@@ -22,39 +22,24 @@ struct CurrencyConversionSection: View {
     
     var body: some View {
         HStack{
-            // left conversion section
-            VStack{
-                HStack{
-                    Image(leftCurrency.image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 33)
-                    Text(leftCurrency.name)
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                }
-                .padding(.bottom,-5)
-                .onTapGesture {
-                    showSelectCurrency.toggle()
-                    currencyTip.invalidate(reason: .actionPerformed)
-                }
-                .popoverTip(currencyTip,arrowEdge: .bottom)
-                
-                // Text feild
-                TextField("Amount", text: $leftAmount)
-                    .textFieldStyle(.roundedBorder)
-                    .focused($leftTyping)
-                    .onChange(of: leftAmount) {
-                        if leftTyping {
-                            rightAmount = leftCurrency
-                                .convert(leftAmount, to: rightCurrency)
-                        }
-                        
-                    }
-                
-                
-            }//end right converion section
             
+            CurrencyAmountView(
+                amount: $leftAmount,
+                isTyping: $leftTyping,
+                //currency: $leftCurrency,
+                currencyImage: leftCurrency.image,
+                currencyName: leftCurrency.name,
+                currencyTip: currencyTip,
+                onCurrencyTap: {
+                    showSelectCurrency.toggle()
+                }
+            )
+            .onChange(of: leftAmount){
+                if leftTyping {
+                    rightAmount = leftCurrency
+                        .convert(leftAmount, to: rightCurrency)
+                }
+            }
             // equal sympol
             Image(systemName: "equal")
                 .font(.largeTitle)
@@ -62,41 +47,25 @@ struct CurrencyConversionSection: View {
                 .symbolEffect(.pulse)
             
             //right conversion section
-            VStack{
-                
-                HStack{
-                    Text(rightCurrency.name)
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                    
-                    Image(rightCurrency.image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 33)
-                    
-                }
-                .padding(.bottom,-5)
-                .onTapGesture {
+            CurrencyAmountView(
+                amount: $rightAmount,
+                isTyping: $rightTyping,
+                currencyImage: rightCurrency.image,
+                currencyName: rightCurrency.name,
+                currencyTip: currencyTip,
+                textFeildAligment: .trailing,
+                onCurrencyTap: {
                     showSelectCurrency.toggle()
-                    currencyTip.invalidate(reason: .actionPerformed)
                 }
-                .popoverTip(currencyTip,arrowEdge: .bottom)
-                // Text feid
-                TextField("Amount", text: $rightAmount)
-                    .textFieldStyle(.roundedBorder)
-                    .multilineTextAlignment(.trailing)
-                    .focused($rightTyping)
-                    .onChange(of: rightAmount){
-                        if rightTyping {
-                            leftAmount = rightCurrency
-                                .convert(rightAmount, to: leftCurrency)
-                            
-                        }
-                        
-                    }
-                
-                
-            }//end right converion section
+            )
+            .onChange(of: rightAmount){
+                if rightTyping {
+                    leftAmount = rightCurrency
+                        .convert(rightAmount, to: leftCurrency)
+                }
+            }
+            
+            
             
         }
         .task {
@@ -106,7 +75,6 @@ struct CurrencyConversionSection: View {
         .padding(.horizontal,8)
         .background(.black.opacity(0.5))
         .clipShape(.capsule)
-        .keyboardType(.decimalPad)
         .onChange(of: leftCurrency){
             leftAmount = rightCurrency.convert(rightAmount, to: leftCurrency)
         }
@@ -124,5 +92,10 @@ struct CurrencyConversionSection: View {
 }
 
 #Preview {
-    CurrencyConversionSection()
+    @Previewable @FocusState var leftTyping: Bool
+    @Previewable @FocusState var rightTyping: Bool
+    CurrencyConversionSection(
+        leftTyping: $leftTyping,
+        rightTyping: $rightTyping
+    )
 }
