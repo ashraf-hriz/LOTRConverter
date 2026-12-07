@@ -11,13 +11,11 @@ import TipKit
 struct CurrencyAmountView: View {
     @Binding var amount: String
     @FocusState.Binding var isTyping : Bool
-    //@Binding var showSelectCurrency : Bool
-    //@Binding var currency: Currency
     let currencyImage: ImageResource
     let currencyName: String
     let currencyTip: CurrencyTip
     var textFeildAligment: TextAlignment = .leading
-    var onCurrencyTap:() -> Void
+    var onCurrencyTap: () -> Void
     
     var body: some View {
         VStack{
